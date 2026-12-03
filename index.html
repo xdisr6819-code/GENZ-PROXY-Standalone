@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>GENZ PROXY | Network Toolkit</title>
+<style>
+:root{--bg:#090812;--panel:#121020;--panel2:#19152b;--line:#29223e;--text:#f4f0ff;--muted:#a59bbd;--purple:#9b5cff;--purple2:#6e35d8;--good:#48d6a0;--bad:#ff6d83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#25134b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#b16cff,#5b2ac2);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 28px #7a39db55}.brand h1{font-size:19px;letter-spacing:1.8px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px}.status{border:1px solid #315c4d;color:var(--good);padding:6px 11px;border-radius:99px;font-size:12px}
+.hero{padding:28px 0 24px}.eyebrow{color:#c29cff;font-size:12px;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px;align-items:start}.side,.maincard,.toolcard{background:#100e1cdd;border:1px solid var(--line);border-radius:18px}.side{padding:12px;position:sticky;top:16px}.navlabel{color:#776e91;font-size:10px;font-weight:800;letter-spacing:1.6px;padding:10px 10px 7px}.nav{width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:10px;margin:2px 0}.nav:hover,.nav.active{background:#281b43;color:white}.nav.active{box-shadow:inset 3px 0 var(--purple)}.nav .ico{width:20px;text-align:center}.maincard{padding:24px;min-height:520px}.toolhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}.toolhead h3{font-size:22px;margin:0 0 4px}.toolhead p{margin:0;color:var(--muted);font-size:13px}.localtag{font-size:11px;color:var(--good);border:1px solid #315c4d;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin-bottom:15px}.field label{display:block;font-size:12px;color:#c8bfd9;margin-bottom:7px}.field input,.field select{width:100%;background:#090812;border:1px solid #352b4d;color:white;border-radius:10px;padding:12px 13px;outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(135deg,#a76aff,#7139d3);color:white;font-weight:750}.btn.secondary{background:#211b32;border:1px solid #3b3153;color:#e7ddff}.btn:hover{filter:brightness(1.12)}.result{margin-top:22px;background:#0a0912;border:1px solid var(--line);border-radius:14px;padding:16px;display:none}.result.show{display:block}.result h4{margin:0 0 12px;font-size:14px;color:#c9a8ff}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#151225;border:1px solid #29223e;border-radius:10px;padding:11px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;overflow-wrap:anywhere;font-size:14px;margin-top:3px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.message{margin-top:12px;font-size:13px;color:var(--muted)}.message.error{color:var(--bad)}.message.ok{color:var(--good)}.empty{color:var(--muted);font-size:13px;padding:18px;background:#0a0912;border:1px dashed #352b4d;border-radius:12px}.footer{color:#746b87;font-size:11px;text-align:center;padding:24px 0 8px}.hide{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:2px}.navlabel{grid-column:1/-1}.maincard{padding:18px}.hero{padding-top:14px}}
+@media(max-width:480px){.shell{padding:15px}.top{align-items:flex-start}.status{font-size:10px}.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.toolhead{display:block}.localtag{display:inline-block;margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">G</div><div><h1>GENZ PROXY</h1><small>NETWORK TOOLKIT</small></div></div>
+ <div class="status">● LOCAL TOOLS</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">NETWORK INTELLIGENCE PLATFORM</div>
+ <h2>Network tools.<br><span style="color:#bd91ff">No API required.</span></h2>
+ <p>ชุดเครื่องมือคำนวณและตรวจสอบรูปแบบ IP ที่ประมวลผลภายในเบราว์เซอร์ของคุณ ไม่ต้องใช้ API Key และไม่ส่งข้อมูลที่กรอกไปยังเซิร์ฟเวอร์</p>
+</section>
+<div class="layout">
+<aside class="side">
+ <div class="navlabel">IP TOOLS</div>
+ <button class="nav active" data-tool="subnet"><span class="ico">⌘</span> IP / Subnet Calculator</button>
+ <button class="nav" data-tool="cidr"><span class="ico">▦</span> CIDR Calculator</button>
+ <button class="nav" data-tool="validator"><span class="ico">✓</span> IP Validator</button>
+ <button class="nav" data-tool="range"><span class="ico">↔</span> IP Range Calculator</button>
+ <div class="navlabel">CONVERTERS</div>
+ <button class="nav" data-tool="ipv4bin"><span class="ico">01</span> IPv4 to Binary</button>
+ <button class="nav" data-tool="ipv6"><span class="ico">∞</span> IPv6 Formatter</button>
+</aside>
+<main class="maincard">
+ <div id="tool-subnet" class="tool">
+  <div class="toolhead"><div><h3>IP / Subnet Calculator</h3><p>คำนวณข้อมูลเครือข่ายจาก IPv4 และ Prefix</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="grid2"><div class="field"><label>IPv4 Address</label><input id="subIp" value="192.168.1.10" placeholder="192.168.1.10"></div><div class="field"><label>Prefix Length</label><input id="subPrefix" type="number" min="0" max="32" value="24" placeholder="24"></div></div>
+  <div class="actions"><button class="btn" onclick="calcSubnet()">คำนวณ Subnet</button><button class="btn secondary" onclick="fillExample('subnet')">ตัวอย่าง</button></div>
+  <div id="subResult" class="result"></div>
+ </div>
+ <div id="tool-cidr" class="tool hide">
+  <div class="toolhead"><div><h3>CIDR Calculator</h3><p>แยกข้อมูล Network จาก CIDR notation</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="field"><label>CIDR Address</label><input id="cidrInput" value="10.0.0.0/8" placeholder="10.0.0.0/8"></div>
+  <div class="actions"><button class="btn" onclick="calcCidr()">คำนวณ CIDR</button><button class="btn secondary" onclick="$('cidrInput').value='172.16.0.0/16'">ตัวอย่าง</button></div>
+  <div id="cidrResult" class="result"></div>
+ </div>
+ <div id="tool-validator" class="tool hide">
+  <div class="toolhead"><div><h3>IP Validator</h3><p>ตรวจสอบว่า IP Address มีรูปแบบถูกต้องหรือไม่</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="field"><label>IP Address</label><input id="validateInput" placeholder="ใส่ IPv4 หรือ IPv6"></div>
+  <div class="actions"><button class="btn" onclick="validateIp()">ตรวจสอบ IP</button><button class="btn secondary" onclick="$('validateInput').value='2001:db8::1'">ตัวอย่าง IPv6</button></div>
+  <div id="validateResult" class="result"></div>
+ </div>
+ <div id="tool-range" class="tool hide">
+  <div class="toolhead"><div><h3>IP Range Calculator</h3><p>คำนวณช่วง IPv4 จาก Start IP ถึง End IP</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="grid2"><div class="field"><label>Start IPv4</label><input id="rangeStart" value="192.168.1.1"></div><div class="field"><label>End IPv4</label><input id="rangeEnd" value="192.168.1.254"></div></div>
+  <div class="actions"><button class="btn" onclick="calcRange()">คำนวณช่วง IP</button></div>
+  <div id="rangeResult" class="result"></div>
+ </div>
+ <div id="tool-ipv4bin" class="tool hide">
+  <div class="toolhead"><div><h3>IPv4 to Binary</h3><p>แปลง IPv4 เป็นเลขฐานสอง 32 บิต</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="field"><label>IPv4 Address</label><input id="binInput" value="192.168.1.1" placeholder="192.168.1.1"></div>
+  <div class="actions"><button class="btn" onclick="toBinary()">แปลงเป็น Binary</button></div>
+  <div id="binResult" class="result"></div>
+ </div>
+ <div id="tool-ipv6" class="tool hide">
+  <div class="toolhead"><div><h3>IPv6 Formatter</h3><p>ตรวจสอบและจัดรูปแบบ IPv6 แบบเต็มและแบบย่อ</p></div><span class="localtag">LOCAL PROCESSING</span></div>
+  <div class="field"><label>IPv6 Address</label><input id="ipv6Input" value="2001:db8::1" placeholder="2001:db8::1"></div>
+  <div class="actions"><button class="btn" onclick="formatIpv6()">จัดรูปแบบ IPv6</button></div>
+  <div id="ipv6Result" class="result"></div>
+ </div>
+</main>
+</div>
+<div class="footer">GENZ PROXY © 2026 · Standalone browser tools · No external API</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tool').forEach(x=>x.classList.add('hide'));$('tool-'+b.dataset.tool).classList.remove('hide')}));
+function ipv4ToNum(s){if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(s))throw Error('รูปแบบ IPv4 ไม่ถูกต้อง');let a=s.split('.').map(Number);if(a.some(x=>x<0||x>255))throw Error('แต่ละ octet ต้องอยู่ระหว่าง 0 ถึง 255');return (((a[0]*256+a[1])*256+a[2])*256+a[3])>>>0}
+function numToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function maskFromPrefix(p){return p===0?0:(0xffffffff << (32-p))>>>0}
+function show(id,title,items,msg=''){let el=$(id);el.classList.add('show');el.innerHTML='<h4>'+title+'</h4><div class="stats">'+items.map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong class="mono">'+v+'</strong></div>').join('')+'</div>'+(msg?'<div class="message">'+msg+'</div>':'')}
+function error(id,msg){let el=$(id);el.classList.add('show');el.innerHTML='<div class="message error">⚠ '+msg+'</div>'}
+function calcSubnet(){try{let ip=$('subIp').value.trim(),p=Number($('subPrefix').value);let n=ipv4ToNum(ip);if(!Number.isInteger(p)||p<0||p>32)throw Error('Prefix ต้องอยู่ระหว่าง 0 ถึง 32');let m=maskFromPrefix(p),net=(n&m)>>>0,broad=(net|(~m>>>0))>>>0,total=Math.pow(2,32-p),first=p>=31?net:net+1,last=p>=31?broad:broad-1;show('subResult','ผลการคำนวณ Subnet',[['IP Address',ip],['Subnet Mask',numToIp(m)],['Wildcard Mask',numToIp((~m)>>>0)],['Network Address',numToIp(net)],['Broadcast Address',numToIp(broad)],['First Usable IP',p>=31?'ไม่มี (ลิงก์ /31 หรือ /32)':numToIp(first)],['Last Usable IP',p>=31?'ไม่มี (ลิงก์ /31 หรือ /32)':numToIp(last)],['Total Addresses',total.toLocaleString()],['Usable Hosts',p>=31?(p===31?'2 (RFC 3021)':'1'):Math.max(0,total-2).toLocaleString()]])}catch(e){error('subResult',e.message)}}
+function calcCidr(){try{let s=$('cidrInput').value.trim().split('/');if(s.length!==2)throw Error('กรุณาใส่รูปแบบ IP/Prefix เช่น 192.168.1.0/24');$('subIp').value=s[0];$('subPrefix').value=s[1];calcSubnet();let source=$('subResult').innerHTML;$('cidrResult').classList.add('show');$('cidrResult').innerHTML=source}catch(e){error('cidrResult',e.message)}}
+function isIpv6(s){if(!s||s.includes('%')||s.split('::').length>2)return false;if(!s.includes(':'))return false;let parts=s.split('::');let left=parts[0]?parts[0].split(':'):[],right=parts.length===2&&parts[1]?parts[1].split(':'):[];let all=[...left,...right];if(all.some(x=>! /^[0-9a-fA-F]{1,4}$/.test(x)))return false;return parts.length===2?all.length<8:all.length===8}
+function validateIp(){let s=$('validateInput').value.trim();try{if(/^(\d{1,3}\.){3}\d{1,3}$/.test(s)){ipv4ToNum(s);show('validateResult','ตรวจสอบสำเร็จ',[['IP Address',s],['Version','IPv4'],['รูปแบบ','ถูกต้อง'],['จำนวนบิต','32 bits']],'ตรวจสอบเฉพาะรูปแบบ ไม่ได้ระบุตำแหน่งหรือเจ้าของ IP')}else if(isIpv6(s)){show('validateResult','ตรวจสอบสำเร็จ',[['IP Address',s],['Version','IPv6'],['รูปแบบ','ถูกต้อง'],['จำนวนบิต','128 bits']],'ตรวจสอบเฉพาะรูปแบบ ไม่ได้เชื่อมต่อเครือข่าย')}else throw Error('ไม่พบรูปแบบ IPv4 หรือ IPv6 ที่ถูกต้อง')}catch(e){error('validateResult',e.message)}}
+function calcRange(){try{let a=ipv4ToNum($('rangeStart').value.trim()),b=ipv4ToNum($('rangeEnd').value.trim());if(b<a)throw Error('End IP ต้องมีค่ามากกว่าหรือเท่ากับ Start IP');let count=b-a+1;show('rangeResult','ผลการคำนวณช่วง IP',[['Start IP',numToIp(a)],['End IP',numToIp(b)],['จำนวน IP ทั้งหมด',count.toLocaleString()],['ช่วงตัวเลข',a.toLocaleString()+' – '+b.toLocaleString()]])}catch(e){error('rangeResult',e.message)}}
+function toBinary(){try{let s=$('binInput').value.trim(),n=ipv4ToNum(s),parts=s.split('.').map(x=>Number(x).toString(2).padStart(8,'0'));show('binResult','ผลการแปลง',[['IPv4',s],['Binary (แยก octet)',parts.join(' . ')],['Binary (32 bits)',parts.join('')]])}catch(e){error('binResult',e.message)}}
+function expandIpv6(s){if(!isIpv6(s))throw Error('รูปแบบ IPv6 ไม่ถูกต้อง');let halves=s.split('::'),l=halves[0]?halves[0].split(':'):[],r=halves.length===2&&halves[1]?halves[1].split(':'):[];let fill=Array(8-l.length-r.length).fill('0000');return [...l,...fill,...r].map(x=>x.toLowerCase().padStart(4,'0'))}
+function formatIpv6(){try{let s=$('ipv6Input').value.trim(),parts=expandIpv6(s),full=parts.join(':');let bestStart=-1,bestLen=1;for(let i=0;i<8;){if(parts[i]==='0000'){let j=i;while(j<8&&parts[j]==='0000')j++;if(j-i>bestLen){bestStart=i;bestLen=j-i}i=j}else i++}let compressed=full;if(bestStart>=0){let before=parts.slice(0,bestStart).join(':'),after=parts.slice(bestStart+bestLen).join(':');compressed=before+'::'+after}show('ipv6Result','ผลการจัดรูปแบบ',[['IPv6 แบบเต็ม',full],['IPv6 แบบย่อ',compressed],['จำนวนบิต','128 bits']])}catch(e){error('ipv6Result',e.message)}}
+function fillExample(t){if(t==='subnet'){ $('subIp').value='192.168.10.25';$('subPrefix').value='24';calcSubnet()}}
+calcSubnet();
+</script>
+</body></html>
